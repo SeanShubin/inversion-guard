@@ -1,169 +1,89 @@
 {
-  "prefix": [
-    "com",
-    "seanshubin"
-  ],
-  "name": [
-    "inversion",
-    "guard"
-  ],
-  "description": "Inversion Guard",
-  "version": "0.1.0",
-  "language": "kotlin",
-  "developer": {
-    "name": "Sean Shubin",
-    "githubName": "SeanShubin",
-    "mavenUserName": "SeanShubin",
-    "organization": "Sean Shubin",
-    "url": "http://seanshubin.com/"
+  "prefix" : [ "com", "seanshubin" ],
+  "name" : [ "inversion", "guard" ],
+  "description" : "Inversion Guard",
+  "version" : "0.1.0",
+  "language" : "kotlin",
+  "developer" : {
+    "name" : "Sean Shubin",
+    "githubName" : "SeanShubin",
+    "mavenUserName" : "SeanShubin",
+    "organization" : "Sean Shubin",
+    "url" : "http://seanshubin.com/"
   },
-  "global": [
-    "stdlib",
-    "test"
-  ],
-  "dependencies": {
-    "stdlib": {
-      "group": "org.jetbrains.kotlin",
-      "artifact": "kotlin-stdlib"
+  "global" : [ "stdlib", "test" ],
+  "dependencies" : {
+    "stdlib" : {
+      "group" : "org.jetbrains.kotlin",
+      "artifact" : "kotlin-stdlib"
     },
-    "test": {
-      "group": "org.jetbrains.kotlin",
-      "artifact": "kotlin-test-junit",
-      "scope": "test"
+    "test" : {
+      "group" : "org.jetbrains.kotlin",
+      "artifact" : "kotlin-test-junit",
+      "scope" : "test"
     },
-    "jackson": {
-      "group": "com.fasterxml.jackson.module",
-      "artifact": "jackson-module-kotlin"
+    "jackson" : {
+      "group" : "com.fasterxml.jackson.module",
+      "artifact" : "jackson-module-kotlin"
     },
-    "jackson-time": {
-      "group": "com.fasterxml.jackson.datatype",
-      "artifact": "jackson-datatype-jsr310"
+    "jackson-time" : {
+      "group" : "com.fasterxml.jackson.datatype",
+      "artifact" : "jackson-datatype-jsr310"
     }
   },
-  "modules": {
-    "jvmspec-analysis": [
-      "di-contract"
-    ],
-    "jvmspec-infrastructure": [
-      "di-contract",
-      "jackson",
-      "jackson-time"
-    ],
-    "jvmspec-classfile": [
-      "jvmspec-infrastructure",
-      "di-contract"
-    ],
-    "jvmspec-model": [
-      "jvmspec-classfile",
-      "di-contract"
-    ],
-    "jvmspec-output": [
-      "jvmspec-classfile",
-      "jvmspec-infrastructure",
-      "jvmspec-model",
-      "di-contract"
-    ],
-    "jvmspec-runtime": [
-      "jvmspec-analysis",
-      "jvmspec-infrastructure",
-      "jvmspec-model",
-      "jvmspec-output",
-      "di-contract",
-      "di-delegate",
-      "jackson",
-      "jackson-time",
-      "duration-format"
-    ],
-    "rules": [
-      "jackson",
-      "jackson-time"
-    ],
-    "file-selection": [
-      "di-delegate"
-    ],
-    "analysis": [
-      "jvmspec-model",
-      "di-contract",
-      "jvmspec-analysis",
-      "jvmspec-classfile",
-      "rules"
-    ],
-    "reporting": [
-      "analysis",
-      "command",
-      "runtime",
-      "jvmspec-infrastructure",
-      "jvmspec-output"
-    ],
-    "runtime": [
-      "di-contract"
-    ],
-    "command": [
-      "runtime",
-      "jvmspec-infrastructure"
-    ],
-    "workflow": [
-      "file-selection",
-      "analysis",
-      "reporting",
-      "command",
-      "runtime",
-      "dynamic-core",
-      "dynamic-json",
-      "jvmspec-runtime",
-      "duration-format"
-    ],
-    "composition": [
-      "workflow"
-    ],
-    "console": [
-      "composition"
-    ],
-    "duration-format": [],
-    "dynamic-core": [],
-    "dynamic-json": [
-      "dynamic-core",
-      "di-delegate",
-      "jackson",
-      "jackson-time"
-    ],
-    "di-contract": [],
-    "di-delegate": [
-      "di-contract"
-    ]
+  "modules" : {
+    "jvmspec-analysis" : [ "di-contract" ],
+    "jvmspec-infrastructure" : [ "di-contract", "jackson", "jackson-time" ],
+    "jvmspec-classfile" : [ "jvmspec-infrastructure", "di-contract" ],
+    "jvmspec-model" : [ "jvmspec-classfile", "di-contract" ],
+    "jvmspec-output" : [ "jvmspec-classfile", "jvmspec-infrastructure", "jvmspec-model", "di-contract" ],
+    "jvmspec-runtime" : [ "jvmspec-analysis", "jvmspec-infrastructure", "jvmspec-model", "jvmspec-output", "di-contract", "di-delegate", "jackson", "jackson-time", "duration-format" ],
+    "rules" : [ "jackson", "jackson-time" ],
+    "file-selection" : [ "di-delegate" ],
+    "analysis" : [ "jvmspec-model", "di-contract", "jvmspec-analysis", "jvmspec-classfile", "rules" ],
+    "reporting" : [ "analysis", "command", "runtime", "jvmspec-infrastructure", "jvmspec-output" ],
+    "runtime" : [ "di-contract" ],
+    "command" : [ "runtime", "jvmspec-infrastructure" ],
+    "workflow" : [ "file-selection", "analysis", "reporting", "command", "runtime", "dynamic-core", "dynamic-json", "jvmspec-runtime", "duration-format" ],
+    "composition" : [ "workflow" ],
+    "console" : [ "composition" ],
+    "duration-format" : [ ],
+    "dynamic-core" : [ ],
+    "dynamic-json" : [ "dynamic-core", "di-delegate", "jackson", "jackson-time" ],
+    "di-contract" : [ ],
+    "di-delegate" : [ "di-contract" ]
   },
-  "sourceDependencies": [
-    {
-      "sourceProjectPath": "../jvmspec",
-      "moduleMapping": {
-        "analysis": "jvmspec-analysis",
-        "infrastructure": "jvmspec-infrastructure",
-        "classfile": "jvmspec-classfile",
-        "model": "jvmspec-model",
-        "output": "jvmspec-output",
-        "runtime": "jvmspec-runtime"
-      }
-    },
-    {
-      "sourceProjectPath": "../kotlin-reusable",
-      "moduleMapping": {
-        "dynamic-core": "dynamic-core",
-        "dynamic-json": "dynamic-json",
-        "di-contract": "di-contract",
-        "di-delegate": "di-delegate",
-        "file-selection": "file-selection",
-        "duration-format": "duration-format"
-      }
+  "sourceDependencies" : [ {
+    "sourceProjectPath" : "../jvmspec",
+    "moduleMapping" : {
+      "analysis" : "jvmspec-analysis",
+      "infrastructure" : "jvmspec-infrastructure",
+      "classfile" : "jvmspec-classfile",
+      "model" : "jvmspec-model",
+      "output" : "jvmspec-output",
+      "runtime" : "jvmspec-runtime"
     }
-  ],
-  "javaVersion": "25",
-  "entryPoints": {
-    "console": "com.seanshubin.inversion.guard.console.InversionGuardApp"
+  }, {
+    "sourceProjectPath" : "../kotlin-reusable",
+    "moduleMapping" : {
+      "dynamic-core" : "dynamic-core",
+      "dynamic-json" : "dynamic-json",
+      "di-contract" : "di-contract",
+      "di-delegate" : "di-delegate",
+      "file-selection" : "file-selection",
+      "duration-format" : "duration-format"
+    }
+  } ],
+  "javaVersion" : "25",
+  "entryPoints" : {
+    "console" : "com.seanshubin.inversion.guard.console.InversionGuardApp"
   },
-  "exports": [],
-  "generateCodeStructure": true,
-  "versionOverrides": [],
-  "mavenPlugin": [],
-  "gradlePlugin": [],
-  "publishToMavenCentral": false
+  "exports" : [ ],
+  "generateCodeStructure" : true,
+  "versionOverrides" : [ ],
+  "mavenPlugin" : [ ],
+  "gradlePlugin" : [ ],
+  "publishToMavenCentral" : false,
+  "buildSystem" : "maven",
+  "preset" : "none"
 }
